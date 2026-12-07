@@ -164,7 +164,7 @@ namespace Lab5
                 lblDice1.Text = newDice1;
                 lblDice2.Text = newDice2;
             }
-            //if data not present in either label display error msg
+            //if data in either 
             if (!data1Present || !data2Present)
             {
                 MessageBox.Show("Roll the dice", "data missing");
