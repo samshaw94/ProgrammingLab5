@@ -55,7 +55,7 @@ namespace Lab5
             lblRollName.Text = name;
         }
 
-  
+
 
         /* Name: ClearOneRoll
         *  Sent: nothing
@@ -159,6 +159,7 @@ namespace Lab5
             {
                 string newDice1, newDice2;
                 //split the returned string into two separate strings
+                //swap the data and return the new values
                 string swappedData = SwapData(lblDice1.Text, lblDice2.Text, out newDice1, out newDice2);
                 //put the swapped values back into the labels
                 lblDice1.Text = newDice1;
@@ -199,15 +200,37 @@ namespace Lab5
         private void btnGenerate_Click(object sender, EventArgs e)
         {
             //declare variables and array
-
+            int numMarks = (int)nudNumber.Value;
+            int[] marks = new int[numMarks];
+            double average;
+            int passCount;
+            int failCount;
+            int index = 0;
             //check if seed value
-
+            if (chkSeed.Checked)
+            {
+                rand = new Random(1000);
+            }
+            //clear listbox
+            lstMarks.Items.Clear();
             //fill array using random number
+            while (index < marks.Length)
+            {
+               
+                marks[index] = rand.Next(40, 101);
+                
+                lstMarks.Items.Add(marks[index]);
+
+                index++;
+            }
 
             //call CalcStats sending and returning data
-
+            CalcStats(marks, out average, out passCount, out failCount);
             //display data sent back in labels - average, pass and fail
             // Format average always showing 2 decimal places 
+            lblAverage.Text = average.ToString("F2");
+            lblPass.Text = passCount.ToString();
+            lblFail.Text = failCount.ToString();
 
         } // end Generate click
 
@@ -229,6 +252,21 @@ namespace Lab5
             }
         }
 
+        private void chkSeed_CheckedChanged(object sender, EventArgs e)
+        {
+            if (chkSeed.Checked)
+            {
+               DialogResult selection = MessageBox.Show("Are you sure you want to use a seed value?", "ConfirmSeed Value", MessageBoxButtons.YesNo,
+                 MessageBoxIcon.Question);
+
+                if (selection == DialogResult.No)
+                {
+                    chkSeed.Checked = false;
+                }
+            }
+        }
+        
+
         /* Name: CalcStats
         * Sent: array and 2 integers
         * Return: average (double) 
@@ -236,5 +274,25 @@ namespace Lab5
         * Passmark is 60%
         * Calculate average and count how many marks pass and fail
         * The pass and fail values must also get returned for display*/
+        private double CalcStats(int[] marks, out double average, out int passCount, out int failCount)
+        {
+            average = 0;
+            passCount = 0;
+            failCount = 0;
+            foreach (int mark in marks)
+            {
+                average += mark;
+                if (mark >= 60)
+                {
+                    passCount++;
+                }
+                else
+                {
+                    failCount++;
+                }
+            }
+            average /= marks.Length; // Calculate the average
+            return average;
+        }
     }
 }
